@@ -30,7 +30,7 @@
     }
 
     /* ==========================================================
-       PRELOADER 21 PECAHAN PRESISI (LOGO-BPM.JPG) - 8 DETIK
+       PRELOADER 21 PECAHAN PRESISI (LOGO-BPM.PNG) - 8 DETIK
        ========================================================== */
     #loader {
       position: fixed;
@@ -51,7 +51,6 @@
       pointer-events: none;
     }
 
-    /* Efek power wow ringan saat impact (GPU-only) */
     .fx-burst {
       position: absolute;
       width: min(340px, 84vw);
@@ -127,7 +126,6 @@
       100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(1.1); }
     }
 
-    /* Wadah murni logo */
     .logo-stage {
       position: relative;
       width: min(340px, 84vw);
@@ -155,9 +153,7 @@
       backface-visibility: hidden;
     }
 
-    /* ==========================================================
-       21 PECAHAN POLYGON PRESISI (8 TEKS/ANGKA + 13 ELEMEN LAIN)
-       ========================================================== */
+    /* 21 PECAHAN POLYGON PRESISI (8 TEKS/ANGKA + 13 ELEMEN LAIN) */
     .m-great {
       clip-path: polygon(12% 33%, 18% 23%, 27% 14%, 39% 8%, 43% 19%, 33% 25%, 24% 35%, 18% 39%);
       animation: flyTopLeft 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.20s forwards;
@@ -246,14 +242,12 @@
       animation: flyBottomRight 0.68s cubic-bezier(0.16, 1, 0.3, 1) 5.25s forwards;
     }
 
-    /* Kunci penuh setelah 21 pecahan menyatu */
     .m-full {
       animation:
         lockFull 0.25s ease 5.95s forwards,
         finalBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 5.95s forwards;
     }
 
-    /* Sapuan kilau diagonal lewat penuh tanpa pernah berhenti */
     .sheen {
       position: absolute;
       inset: -12% -65%;
@@ -349,7 +343,6 @@
       100% { transform: scale(1.01) translateZ(0); }
     }
 
-    /* --- IFRAME WRAPPER (TERKUNCI KETAT SAMPAI ANIMASI 8 DETIK SELESAI) --- */
     #frame-wrapper {
       position: fixed;
       inset: 0;
@@ -376,7 +369,6 @@
       display: block;
     }
 
-    /* --- FALLBACK UI --- */
     #fallback {
       position: fixed;
       inset: 0;
@@ -508,9 +500,19 @@
 
   <script>
     (function () {
-      const LOGO_URL = "./logo-bpm.jpg";
+      const LOGO_URL = "./logo-bpm.png";
+      const FALLBACK_LOGO_URL = "https://raw.githubusercontent.com/khotibulumam0012999-star/BPM-7Great/main/logo-bpm.png";
       const imgs = document.querySelectorAll('.logo-img');
+      let fallbackTriggered = false;
+
       imgs.forEach(function (img) {
+        img.addEventListener('error', function () {
+          if (fallbackTriggered) return;
+          fallbackTriggered = true;
+          imgs.forEach(function (target) {
+            target.src = FALLBACK_LOGO_URL;
+          });
+        }, { once: true });
         img.src = LOGO_URL;
       });
       if (imgs[0] && imgs[0].decode) {
