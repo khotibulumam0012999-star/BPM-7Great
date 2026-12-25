@@ -30,7 +30,8 @@
     }
 
     /* ==========================================================
-       PRELOADER AUTO-EXTRACT IKON & TULISAN TANPA BG PUTIH (8s)
+       PRELOADER 21 ELEMEN (4 FASE: IKON -> ANGKA -> HURUF -> TULISAN)
+       Total Durasi: 8 Detik
        ========================================================== */
     #loader {
       position: fixed;
@@ -71,13 +72,13 @@
       opacity: 0;
       transform: scale(0.45) translateZ(0);
       will-change: transform, opacity;
-      animation: shockBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) 5.95s 1;
+      animation: shockBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) 5.85s 1 both;
     }
 
     .shockwave.gold {
       border-width: 2px;
       border-color: rgba(245, 158, 11, 0.78);
-      animation: shockBurstGold 1.05s cubic-bezier(0.16, 1, 0.3, 1) 6.06s 1;
+      animation: shockBurstGold 1.05s cubic-bezier(0.16, 1, 0.3, 1) 5.96s 1 both;
     }
 
     .spark {
@@ -91,7 +92,7 @@
       background: #2563eb;
       opacity: 0;
       will-change: transform, opacity;
-      animation: sparkShot 0.8s cubic-bezier(0.16, 1, 0.3, 1) 5.96s 1;
+      animation: sparkShot 0.8s cubic-bezier(0.16, 1, 0.3, 1) 5.86s 1 both;
     }
 
     .spark.alt   { background: #f59e0b; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
@@ -130,73 +131,148 @@
       position: relative;
       width: min(340px, 84vw);
       aspect-ratio: 1 / 1;
-      z-index: 2;
-      will-change: transform;
-      animation: stageImpact 0.85s cubic-bezier(0.22, 1, 0.36, 1) 5.88s forwards;
-    }
-
-    /* Setiap potongan ikon/tulisan transparan hasil ekstraksi */
-    .shard {
-      position: absolute;
-      user-select: none;
-      -webkit-user-drag: none;
-      pointer-events: none;
+      overflow: hidden;
       opacity: 0;
+      transform: scale(0.92) translateZ(0);
       will-change: transform, opacity;
-      transform: translate3d(var(--fx), var(--fy), 0) rotate(var(--fr)) scale(0.68);
-      animation: shardAssemble 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--fd) forwards;
+      z-index: 2;
+      animation:
+        stageIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
+        stageImpact 0.85s cubic-bezier(0.22, 1, 0.36, 1) 5.78s forwards;
     }
 
-    @keyframes shardAssemble {
-      0% {
-        opacity: 0;
-        transform: translate3d(var(--fx), var(--fy), 0) rotate(var(--fr)) scale(0.68);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-      }
-    }
-
-    /* Logo penuh transparan mengunci di detik 5.95s */
-    #full-logo {
+    .part {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
       opacity: 0;
-      pointer-events: none;
       will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    /* ==========================================================
+       FASE 1: KHUSUS IKON & ORNAMEN (0.18s - 1.95s)
+       ========================================================== */
+    .m-star-l {
+      clip-path: polygon(5% 30%, 24% 30%, 24% 49%, 5% 49%);
+      transform-origin: 15% 39%;
+      animation: spinPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s forwards;
+    }
+    .m-star-r {
+      clip-path: polygon(76% 30%, 95% 30%, 95% 49%, 76% 49%);
+      transform-origin: 85% 39%;
+      animation: spinPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.28s forwards;
+    }
+    .m-pen {
+      clip-path: polygon(1% 36%, 24% 36%, 24% 60%, 1% 60%);
+      animation: flyTopLeft 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.40s forwards;
+    }
+    .m-compass {
+      clip-path: polygon(76% 34%, 99% 34%, 99% 60%, 76% 60%);
+      animation: flyTopRight 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards;
+    }
+    .m-book-sm {
+      clip-path: polygon(5% 58%, 29% 58%, 29% 79%, 5% 79%);
+      animation: flyBottomLeft 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.64s forwards;
+    }
+    .m-protractor {
+      clip-path: polygon(71% 58%, 96% 58%, 96% 84%, 71% 84%);
+      animation: flyBottomRight 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.76s forwards;
+    }
+    .m-laurel-l {
+      clip-path: polygon(17% 37%, 32% 37%, 33% 65%, 17% 65%);
+      animation: flyLeft 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.90s forwards;
+    }
+    .m-laurel-r {
+      clip-path: polygon(68% 37%, 83% 37%, 83% 65%, 67% 65%);
+      animation: flyRight 0.70s cubic-bezier(0.16, 1, 0.3, 1) 1.02s forwards;
+    }
+    .m-flame {
+      clip-path: polygon(40% 9%, 60% 9%, 60% 30%, 40% 30%);
+      transform-origin: 50% 21%;
+      animation: popZoom 0.68s cubic-bezier(0.34, 1.56, 0.64, 1) 1.15s forwards;
+    }
+    .m-toga {
+      clip-path: polygon(56% 24%, 84% 24%, 84% 49%, 56% 49%);
+      animation: flyTopRight 0.68s cubic-bezier(0.16, 1, 0.3, 1) 1.28s forwards;
+    }
+    .m-book-l {
+      clip-path: polygon(19% 54%, 51% 54%, 51% 75%, 19% 75%);
+      animation: flyLeft 0.70s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards;
+    }
+    .m-book-r {
+      clip-path: polygon(49% 54%, 81% 54%, 81% 75%, 49% 75%);
+      animation: flyRight 0.70s cubic-bezier(0.16, 1, 0.3, 1) 1.54s forwards;
+    }
+    .m-spine {
+      clip-path: polygon(28% 66%, 72% 66%, 66% 77%, 34% 77%);
+      animation: flyBottom 0.62s cubic-bezier(0.16, 1, 0.3, 1) 1.66s forwards;
+    }
+
+    /* ==========================================================
+       FASE 2: KHUSUS ANGKA '7' (2.15s - 3.00s)
+       ========================================================== */
+    .m-7 {
+      clip-path: polygon(22% 24%, 55% 24%, 51% 42%, 44% 58%, 23% 58%);
+      animation: flyLeft 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 2.15s forwards;
+    }
+
+    /* ==========================================================
+       FASE 3: KHUSUS HURUF 'G' (2.75s - 3.60s)
+       ========================================================== */
+    .m-g {
+      clip-path: polygon(54% 28%, 77% 28%, 77% 61%, 46% 61%, 46% 44%);
+      animation: flyRight 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 2.75s forwards;
+    }
+
+    /* ==========================================================
+       FASE 4: KHUSUS TULISAN (3.55s - 5.45s)
+       ========================================================== */
+    .m-great {
+      clip-path: polygon(8% 37%, 15% 21%, 27% 11%, 44% 5%, 47% 23%, 34% 28%, 24% 39%, 17% 43%);
+      animation: flyTopLeft 0.72s cubic-bezier(0.16, 1, 0.3, 1) 3.55s forwards;
+    }
+    .m-generation {
+      clip-path: polygon(44% 5%, 64% 4%, 79% 11%, 90% 23%, 94% 38%, 82% 43%, 73% 29%, 61% 22%, 47% 23%);
+      animation: flyTopRight 0.72s cubic-bezier(0.16, 1, 0.3, 1) 3.80s forwards;
+    }
+    .m-bpm {
+      clip-path: polygon(30% 71%, 70% 71%, 70% 86%, 30% 86%);
+      animation: popZoom 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 4.15s forwards;
+    }
+    .m-buku {
+      clip-path: polygon(7% 68%, 33% 81%, 28% 93%, 5% 80%);
+      animation: flyBottomLeft 0.66s cubic-bezier(0.16, 1, 0.3, 1) 4.55s forwards;
+    }
+    .m-penghubung {
+      clip-path: polygon(28% 82%, 72% 82%, 75% 98%, 25% 98%);
+      animation: flyBottom 0.66s cubic-bezier(0.16, 1, 0.3, 1) 4.80s forwards;
+    }
+    .m-murid {
+      clip-path: polygon(67% 81%, 93% 68%, 95% 80%, 72% 93%);
+      animation: flyBottomRight 0.66s cubic-bezier(0.16, 1, 0.3, 1) 5.05s forwards;
+    }
+
+    /* ==========================================================
+       FASE 5: PENYATUAN MENJADI SATU LOGO UTUH
+       ========================================================== */
+    .m-full {
       animation:
-        lockFull 0.25s ease 5.95s forwards,
-        finalBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 5.95s forwards;
+        lockFull 0.25s ease 5.85s forwards,
+        finalBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 5.85s forwards;
     }
 
-    @keyframes stageImpact {
-      0%   { transform: scale(1) translateZ(0); }
-      14%  { transform: scale(0.94) translateZ(0); }
-      38%  { transform: scale(1.1) translateZ(0); }
-      68%  { transform: scale(0.98) translateZ(0); }
-      100% { transform: scale(1) translateZ(0); }
-    }
-    @keyframes lockFull {
-      to { opacity: 1; filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.14)); }
-    }
-    @keyframes finalBounce {
-      0%   { transform: scale(1) translateZ(0); }
-      38%  { transform: scale(1.06) translateZ(0); }
-      100% { transform: scale(1.01) translateZ(0); }
-    }
-
-    /* Kilau diagonal bersih */
     .sheen {
       position: absolute;
       inset: -12% -65%;
       pointer-events: none;
       overflow: hidden;
       opacity: 0;
-      animation: sheenWrap 1.2s ease 6.2s 1;
+      animation: sheenWrap 1.2s ease 6.1s 1;
     }
     .sheen::after {
       content: '';
@@ -213,7 +289,7 @@
       );
       transform: translate3d(-160%, 0, 0) skewX(-22deg);
       will-change: transform;
-      animation: sheenGo 1.2s cubic-bezier(0.22, 1, 0.36, 1) 6.2s 1;
+      animation: sheenGo 1.2s cubic-bezier(0.22, 1, 0.36, 1) 6.1s 1;
     }
 
     @keyframes sheenWrap {
@@ -225,6 +301,64 @@
     @keyframes sheenGo {
       0%   { transform: translate3d(-160%, 0, 0) skewX(-22deg); }
       100% { transform: translate3d(420%, 0, 0) skewX(-22deg); }
+    }
+
+    @keyframes stageIn {
+      0%   { opacity: 0; transform: scale(0.92) translateZ(0); }
+      100% { opacity: 1; transform: scale(1) translateZ(0); }
+    }
+    @keyframes stageImpact {
+      0%   { transform: scale(1) translateZ(0); }
+      14%  { transform: scale(0.94) translateZ(0); }
+      38%  { transform: scale(1.1) translateZ(0); }
+      68%  { transform: scale(0.98) translateZ(0); }
+      100% { transform: scale(1) translateZ(0); }
+    }
+
+    @keyframes flyTopLeft {
+      0%   { opacity: 0; transform: translate3d(-84px, -54px, 0) rotate(-20deg) scale(0.84); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes flyTopRight {
+      0%   { opacity: 0; transform: translate3d(84px, -54px, 0) rotate(20deg) scale(0.84); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes flyBottomLeft {
+      0%   { opacity: 0; transform: translate3d(-78px, 56px, 0) rotate(-14deg) scale(0.84); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes flyBottomRight {
+      0%   { opacity: 0; transform: translate3d(78px, 56px, 0) rotate(14deg) scale(0.84); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes flyLeft {
+      0%   { opacity: 0; transform: translate3d(-94px, 0, 0) scale(0.82); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes flyRight {
+      0%   { opacity: 0; transform: translate3d(94px, 0, 0) scale(0.82); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes flyBottom {
+      0%   { opacity: 0; transform: translate3d(0, 74px, 0) scale(0.82); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes popZoom {
+      0%   { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.35); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes spinPop {
+      0%   { opacity: 0; transform: rotate(-160deg) scale(0.25); }
+      70%  { opacity: 1; transform: rotate(14deg) scale(1.22); }
+      100% { opacity: 1; transform: rotate(0deg) scale(1); }
+    }
+    @keyframes lockFull {
+      to { opacity: 1; filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.14)); }
+    }
+    @keyframes finalBounce {
+      0%   { transform: scale(1) translateZ(0); }
+      38%  { transform: scale(1.06) translateZ(0); }
+      100% { transform: scale(1.01) translateZ(0); }
     }
 
     #frame-wrapper {
@@ -327,8 +461,38 @@
       <span class="spark green"></span>
     </div>
 
-    <div id="logo-stage" class="logo-stage" aria-label="Memuat BPM 7G">
-      <img id="full-logo" alt="Logo BPM 7G" />
+    <div class="logo-stage" aria-label="Memuat BPM 7G">
+      <!-- FASE 1: KHUSUS IKON & ORNAMEN -->
+      <img class="part m-star-l logo-img" decoding="async" alt="" />
+      <img class="part m-star-r logo-img" decoding="async" alt="" />
+      <img class="part m-pen logo-img" decoding="async" alt="" />
+      <img class="part m-compass logo-img" decoding="async" alt="" />
+      <img class="part m-book-sm logo-img" decoding="async" alt="" />
+      <img class="part m-protractor logo-img" decoding="async" alt="" />
+      <img class="part m-laurel-l logo-img" decoding="async" alt="" />
+      <img class="part m-laurel-r logo-img" decoding="async" alt="" />
+      <img class="part m-flame logo-img" decoding="async" alt="" />
+      <img class="part m-toga logo-img" decoding="async" alt="" />
+      <img class="part m-book-l logo-img" decoding="async" alt="" />
+      <img class="part m-book-r logo-img" decoding="async" alt="" />
+      <img class="part m-spine logo-img" decoding="async" alt="" />
+
+      <!-- FASE 2: KHUSUS ANGKA -->
+      <img class="part m-7 logo-img" decoding="async" alt="" />
+
+      <!-- FASE 3: KHUSUS HURUF -->
+      <img class="part m-g logo-img" decoding="async" alt="" />
+
+      <!-- FASE 4: KHUSUS TULISAN -->
+      <img class="part m-great logo-img" decoding="async" alt="" />
+      <img class="part m-generation logo-img" decoding="async" alt="" />
+      <img class="part m-bpm logo-img" decoding="async" alt="" />
+      <img class="part m-buku logo-img" decoding="async" alt="" />
+      <img class="part m-penghubung logo-img" decoding="async" alt="" />
+      <img class="part m-murid logo-img" decoding="async" alt="" />
+
+      <!-- FASE 5: LOGO UTUH -->
+      <img class="part m-full logo-img" decoding="async" alt="Logo BPM 7G" />
       <div id="sheen" class="sheen" aria-hidden="true"></div>
     </div>
   </div>
@@ -365,188 +529,37 @@
     (function () {
       const LOGO_URL = "./logo-bpm.png";
       const FALLBACK_LOGO_URL = "https://raw.githubusercontent.com/khotibulumam0012999-star/BPM-7Great/main/logo-bpm.png";
-      const GAS_URL = "https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec";
+      const imgs = document.querySelectorAll('.logo-img');
+      let fallbackTriggered = false;
 
-      const stage = document.getElementById('logo-stage');
-      const fullLogo = document.getElementById('full-logo');
+      imgs.forEach(function (img) {
+        img.addEventListener('error', function () {
+          if (fallbackTriggered) return;
+          fallbackTriggered = true;
+          imgs.forEach(function (target) {
+            target.src = FALLBACK_LOGO_URL;
+          });
+        }, { once: true });
+        img.src = LOGO_URL;
+      });
+      if (imgs[0] && imgs[0].decode) {
+        imgs[0].decode().catch(function () {});
+      }
+
       const sheenEl = document.getElementById('sheen');
-      const fxBurst = document.getElementById('fx-burst');
-
       if (sheenEl) {
         sheenEl.addEventListener('animationend', function () {
           sheenEl.remove();
         }, { once: true });
       }
+      const fxBurst = document.getElementById('fx-burst');
       if (fxBurst) {
         setTimeout(function () {
           fxBurst.remove();
         }, 7250);
       }
 
-      // ==========================================================
-      // AUTO-EXTRACT IKON & TULISAN TANPA BACKGROUND PUTIH (CANVAS)
-      // ==========================================================
-      function buildTransparentShards(img) {
-        const GRID = 260; // Resolusi analisis ringan & super cepat
-        const work = document.createElement('canvas');
-        work.width = GRID;
-        work.height = GRID;
-        const wctx = work.getContext('2d');
-        wctx.drawImage(img, 0, 0, GRID, GRID);
-
-        let imageData;
-        try {
-          imageData = wctx.getImageData(0, 0, GRID, GRID);
-        } catch (err) {
-          // Fallback aman jika CORS memblokir pembacaan piksel
-          fullLogo.src = img.src;
-          return;
-        }
-
-        const data = imageData.data;
-        const mask = new Uint8Array(GRID * GRID);
-
-        // 1. Hapus background putih menjadi transparan (alpha = 0)
-        for (let i = 0; i < GRID * GRID; i++) {
-          const p = i * 4;
-          const r = data[p], g = data[p + 1], b = data[p + 2], a = data[p + 3];
-          const isWhite = (a < 25) || (r > 236 && g > 236 && b > 236);
-          if (isWhite) {
-            data[p + 3] = 0;
-            mask[i] = 0;
-          } else {
-            mask[i] = 1;
-          }
-        }
-        wctx.putImageData(imageData, 0, 0);
-        fullLogo.src = work.toDataURL('image/png');
-
-        // 2. Deteksi komponen terhubung (tiap ikon & kata/huruf yang terpisah)
-        const visited = new Uint8Array(GRID * GRID);
-        const components = [];
-        const stack = [];
-
-        for (let y = 0; y < GRID; y++) {
-          for (let x = 0; x < GRID; x++) {
-            const idx = y * GRID + x;
-            if (!mask[idx] || visited[idx]) continue;
-
-            let minX = x, maxX = x, minY = y, maxY = y, count = 0;
-            stack.length = 0;
-            stack.push(idx);
-            visited[idx] = 1;
-
-            while (stack.length > 0) {
-              const cur = stack.pop();
-              const cx = cur % GRID;
-              const cy = (cur / GRID) | 0;
-              count++;
-              if (cx < minX) minX = cx;
-              if (cx > maxX) maxX = cx;
-              if (cy < minY) minY = cy;
-              if (cy > maxY) maxY = cy;
-
-              // Cek 8 arah tetangga
-              for (let dy = -1; dy <= 1; dy++) {
-                const ny = cy + dy;
-                if (ny < 0 || ny >= GRID) continue;
-                for (let dx = -1; dx <= 1; dx++) {
-                  const nx = cx + dx;
-                  if (nx < 0 || nx >= GRID) continue;
-                  const nidx = ny * GRID + nx;
-                  if (mask[nidx] && !visited[nidx]) {
-                    visited[nidx] = 1;
-                    stack.push(nidx);
-                  }
-                }
-              }
-            }
-
-            // Abaikan bintik noise kecil
-            if (count >= 16) {
-              components.push({
-                minX, maxX, minY, maxY, count,
-                cx: (minX + maxX) / 2,
-                cy: (minY + maxY) / 2
-              });
-            }
-          }
-        }
-
-        // Urutkan agar animasi terbang menyatu terasa rapi dari luar ke dalam
-        components.sort(function (a, b) {
-          const da = Math.hypot(a.cx - GRID / 2, a.cy - GRID / 2);
-          const db = Math.hypot(b.cx - GRID / 2, b.cy - GRID / 2);
-          return db - da;
-        });
-
-        // 3. Render tiap komponen sebagai <img> PNG transparan
-        const total = components.length || 1;
-        const maxDelay = 4.95; // Selesai meluncur sebelum impact di 5.95s
-        const frag = document.createDocumentFragment();
-
-        components.forEach(function (comp, i) {
-          const pad = 2;
-          const sx = Math.max(0, comp.minX - pad);
-          const sy = Math.max(0, comp.minY - pad);
-          const sw = Math.min(GRID - sx, (comp.maxX - comp.minX + 1) + pad * 2);
-          const sh = Math.min(GRID - sy, (comp.maxY - comp.minY + 1) + pad * 2);
-
-          const pieceCanvas = document.createElement('canvas');
-          pieceCanvas.width = sw;
-          pieceCanvas.height = sh;
-          const pctx = pieceCanvas.getContext('2d');
-          pctx.drawImage(work, sx, sy, sw, sh, 0, 0, sw, sh);
-
-          const el = document.createElement('img');
-          el.className = 'shard';
-          el.src = pieceCanvas.toDataURL('image/png');
-          el.alt = '';
-          el.decoding = 'async';
-
-          // Posisi persis sesuai aslinya dalam persentase
-          el.style.left = (sx / GRID * 100) + '%';
-          el.style.top = (sy / GRID * 100) + '%';
-          el.style.width = (sw / GRID * 100) + '%';
-          el.style.height = (sh / GRID * 100) + '%';
-
-          // Arah terbang keluar dari titik pusat logo
-          const vx = (comp.cx - GRID / 2) / (GRID / 2);
-          const vy = (comp.cy - GRID / 2) / (GRID / 2);
-          const dist = Math.hypot(vx, vy) || 0.25;
-          const fx = Math.round((vx / dist) * (75 + (i % 4) * 20));
-          const fy = Math.round((vy / dist) * (75 + (i % 3) * 22));
-          const fr = (i % 2 === 0 ? 1 : -1) * (16 + (i % 5) * 8);
-          const fd = (0.12 + (i / total) * maxDelay).toFixed(2) + 's';
-
-          el.style.setProperty('--fx', fx + 'px');
-          el.style.setProperty('--fy', fy + 'px');
-          el.style.setProperty('--fr', fr + 'deg');
-          el.style.setProperty('--fd', fd);
-
-          frag.appendChild(el);
-        });
-
-        stage.insertBefore(frag, fullLogo);
-      }
-
-      const sourceImg = new Image();
-      sourceImg.crossOrigin = 'anonymous';
-      let triedFallback = false;
-
-      sourceImg.addEventListener('load', function () {
-        buildTransparentShards(sourceImg);
-      });
-      sourceImg.addEventListener('error', function () {
-        if (triedFallback) return;
-        triedFallback = true;
-        sourceImg.src = FALLBACK_LOGO_URL;
-      });
-      sourceImg.src = LOGO_URL;
-
-      // ==========================================================
-      // KONTROL IFRAME (TERKUNCI KETAT SAMPAI 8 DETIK SELESAI)
-      // ==========================================================
+      const GAS_URL = "https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec";
       const loader = document.getElementById('loader');
       const frameWrapper = document.getElementById('frame-wrapper');
       const frame = document.getElementById('app');
