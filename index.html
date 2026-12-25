@@ -3,418 +3,368 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BPM 7G</title>
-  <meta name="description" content="Buku Penghubung Murid Kelas 7G - Great Generation." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-
+  <title>BPM 7G - Buku Penghubung Murid</title>
   <style>
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1e40af;
-      --text-dark: #0f172a;
-      --text-muted: #64748b;
-      --white: #ffffff;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
+      width: 100%;
       height: 100%;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: #ffffff;
-      color: var(--text-dark);
       overflow: hidden;
+      background-color: #ffffff;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
-    #loader {
+    /* --- PRELOADER OVERLAY --- */
+    #preloader {
       position: fixed;
       inset: 0;
+      background-color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #ffffff;
-      z-index: 50;
-      overflow: hidden;
-      contain: strict;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
 
-    #loader.hide {
+    #preloader.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .fx-burst {
-      position: absolute;
-      width: min(340px, 84vw);
-      aspect-ratio: 1 / 1;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1;
-    }
-
-    .shockwave {
-      position: absolute;
-      width: 72%;
-      height: 72%;
-      border-radius: 50%;
-      border: 2.5px solid rgba(37, 99, 235, 0.72);
-      opacity: 0;
-      transform: scale(0.45) translateZ(0);
-      animation: shockBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) 5.85s 1 both;
-    }
-
-    .shockwave.gold {
-      border-width: 2px;
-      border-color: rgba(245, 158, 11, 0.78);
-      animation: shockBurstGold 1.05s cubic-bezier(0.16, 1, 0.3, 1) 5.96s 1 both;
-    }
-
-    .spark {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 6px;
-      height: 6px;
-      margin: -3px 0 0 -3px;
-      border-radius: 50%;
-      background: #2563eb;
-      opacity: 0;
-      animation: sparkShot 0.8s cubic-bezier(0.16, 1, 0.3, 1) 5.86s 1 both;
-    }
-    .spark.alt   { background: #f59e0b; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
-    .spark.green { background: #16a34a; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
-
-    .spark:nth-of-type(3)  { --dx: 0px;    --dy: -178px; }
-    .spark:nth-of-type(4)  { --dx: 92px;   --dy: -156px; }
-    .spark:nth-of-type(5)  { --dx: 158px;  --dy: -88px;  }
-    .spark:nth-of-type(6)  { --dx: 180px;  --dy: 0px;    }
-    .spark:nth-of-type(7)  { --dx: 158px;  --dy: 90px;   }
-    .spark:nth-of-type(8)  { --dx: 88px;   --dy: 156px;  }
-    .spark:nth-of-type(9)  { --dx: 0px;    --dy: 176px;  }
-    .spark:nth-of-type(10) { --dx: -90px;  --dy: 154px;  }
-    .spark:nth-of-type(11) { --dx: -158px; --dy: 88px;   }
-    .spark:nth-of-type(12) { --dx: -180px; --dy: 0px;    }
-    .spark:nth-of-type(13) { --dx: -156px; --dy: -90px;  }
-    .spark:nth-of-type(14) { --dx: -88px;  --dy: -158px; }
-
-    @keyframes shockBurst {
-      0%   { opacity: 0; transform: scale(0.45) translateZ(0); }
-      18%  { opacity: 0.9; }
-      100% { opacity: 0; transform: scale(2.05) translateZ(0); }
-    }
-    @keyframes shockBurstGold {
-      0%   { opacity: 0; transform: scale(0.42) translateZ(0); }
-      22%  { opacity: 0.85; }
-      100% { opacity: 0; transform: scale(2.35) translateZ(0); }
-    }
-    @keyframes sparkShot {
-      0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
-      18%  { opacity: 1; }
-      100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(1.1); }
-    }
-
+    /* --- PANGGUNG PERAKITAN LOGO (RASIO 1:1 RESPONSIF) --- */
     .logo-stage {
       position: relative;
-      width: min(340px, 84vw);
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      opacity: 0;
-      transform: scale(0.92) translateZ(0);
-      z-index: 2;
-      animation:
-        stageIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
-        stageImpact 0.85s cubic-bezier(0.22, 1, 0.36, 1) 5.78s forwards;
+      width: min(92vw, 440px);
+      height: min(92vw, 440px);
+      animation: settlePulse 8s ease-in-out forwards;
     }
 
     .part {
       position: absolute;
-      inset: 0;
+      transform-origin: center center;
+      opacity: 0;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .part img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* --- POSISI, UKURAN & ANIMASI SETIAP BAGIAN --- */
+
+    /* 1. Teks Melengkung Atas: GREAT GENERATION */
+    .part-top-arc {
+      width: 100%;
+      left: 0;
+      top: 0;
+      z-index: 8;
+      animation: fromTop 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.2s forwards;
+    }
+
+    /* 2. Angka 7 (kiri-atas tengah) */
+    .part-7 {
+      width: 31%;
+      left: 25%;
+      top: 17%;
+      z-index: 5;
+      animation: fromTopLeft 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+    }
+
+    /* 3. Huruf G (kanan-atas tengah) */
+    .part-g {
+      width: 32%;
+      left: 44%;
+      top: 24%;
+      z-index: 4;
+      animation: fromTopRight 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+    }
+
+    /* 4. Buku Besar (tengah bawah 7G) */
+    .part-buku-besar {
+      width: 44%;
+      left: 28%;
+      top: 47%;
+      z-index: 6;
+      animation: fromBottom 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.0s forwards;
+    }
+
+    /* 5. Daun Kiri & Kanan (mengapit 7G) */
+    .part-daun-kiri {
+      width: 18%;
+      left: 13%;
+      top: 31%;
+      z-index: 3;
+      animation: fromLeftSwing 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+    }
+
+    .part-daun-kanan {
+      width: 18%;
+      right: 13%;
+      top: 31%;
+      z-index: 3;
+      animation: fromRightSwing 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+    }
+
+    /* 6. Ikon Pena (kiri atas) */
+    .part-pena {
+      width: 12%;
+      left: 3%;
+      top: 39%;
+      z-index: 2;
+      animation: flyInLeft 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+    }
+
+    /* 7. Ikon Buku Kecil (kiri bawah) */
+    .part-buku-kecil {
+      width: 13%;
+      left: 8%;
+      top: 57%;
+      z-index: 2;
+      animation: flyInBottomLeft 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+    }
+
+    /* 8. Ikon Jangka & Pi (kanan atas) */
+    .part-jangka {
+      width: 13%;
+      right: 3%;
+      top: 39%;
+      z-index: 2;
+      animation: flyInRight 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.65s forwards;
+    }
+
+    /* 9. Ikon Busur & Penggaris (kanan bawah) */
+    .part-busur {
+      width: 13%;
+      right: 8%;
+      top: 57%;
+      z-index: 2;
+      animation: flyInBottomRight 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+    }
+
+    /* 10. Tulisan BPM (tengah di bawah buku besar) */
+    .part-bpm {
+      width: 30%;
+      left: 35%;
+      top: 68%;
+      z-index: 7;
+      animation: zoomUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 2.5s forwards;
+    }
+
+    /* 11. Teks Melengkung Bawah: BUKU PENGHUBUNG MURID */
+    .part-bottom-arc {
+      width: 100%;
+      left: 0;
+      top: 0;
+      z-index: 8;
+      animation: fromBottomArc 1.2s cubic-bezier(0.22, 1, 0.36, 1) 2.9s forwards;
+    }
+
+    /* --- SVG TEKS MELENGKUNG --- */
+    .arc-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .arc-text-top {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      fill: #0d3b66;
+      stroke: #e89b2d;
+      stroke-width: 1.4px;
+      paint-order: stroke;
+    }
+
+    .arc-text-bottom {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      fill: #0d3b66;
+    }
+
+    .orange-letter {
+      fill: #f57c00;
+    }
+
+    /* --- KEYFRAMES --- */
+    @keyframes fromTopLeft {
+      0% { opacity: 0; transform: translate(-110px, -110px) scale(0.55) rotate(-18deg); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes fromTopRight {
+      0% { opacity: 0; transform: translate(110px, -110px) scale(0.55) rotate(18deg); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes fromBottom {
+      0% { opacity: 0; transform: translateY(100px) scale(0.6); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fromLeftSwing {
+      0% { opacity: 0; transform: translateX(-85px) rotate(-28deg) scale(0.7); }
+      100% { opacity: 1; transform: translateX(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes fromRightSwing {
+      0% { opacity: 0; transform: translateX(85px) rotate(28deg) scale(0.7); }
+      100% { opacity: 1; transform: translateX(0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes flyInLeft {
+      0% { opacity: 0; transform: translate(-90px, -35px) rotate(-40deg) scale(0.5); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes flyInRight {
+      0% { opacity: 0; transform: translate(90px, -35px) rotate(40deg) scale(0.5); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    }
+
+    @keyframes flyInBottomLeft {
+      0% { opacity: 0; transform: translate(-80px, 75px) scale(0.5); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes flyInBottomRight {
+      0% { opacity: 0; transform: translate(80px, 75px) scale(0.5); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes fromTop {
+      0% { opacity: 0; transform: translateY(-55px) scale(0.88); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes zoomUp {
+      0% { opacity: 0; transform: translateY(38px) scale(0.62); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fromBottomArc {
+      0% { opacity: 0; transform: translateY(48px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes settlePulse {
+      0%   { transform: scale(1); }
+      55%  { transform: scale(1); }
+      68%  { transform: scale(1.04); }
+      80%  { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    /* --- IFRAME UTAMA --- */
+    #app-container {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      user-select: none;
-      -webkit-user-drag: none;
-      opacity: 0;
-      backface-visibility: hidden;
-    }
-
-    /* 11 bagian inti: ikon, daun/buku, angka 7, huruf G, dan tulisan */
-    .p-pen        { clip-path: inset(38% 78% 42% 1%);  animation: fromTL 0.65s cubic-bezier(0.16,1,0.3,1) 0.20s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-book-sm    { clip-path: inset(60% 72% 21% 7%);  animation: fromBL 0.65s cubic-bezier(0.16,1,0.3,1) 0.40s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-compass    { clip-path: inset(35% 1%  40% 78%); animation: fromTR 0.65s cubic-bezier(0.16,1,0.3,1) 0.60s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-protractor { clip-path: inset(61% 5%  21% 72%); animation: fromBR 0.65s cubic-bezier(0.16,1,0.3,1) 0.80s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-laurels    { clip-path: inset(38% 17% 36% 17%); animation: zoomIn 0.65s cubic-bezier(0.16,1,0.3,1) 1.05s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-book-open  { clip-path: inset(55% 20% 27% 20%); animation: fromB  0.68s cubic-bezier(0.16,1,0.3,1) 1.30s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-7          { clip-path: inset(22% 46% 42% 22%); animation: fromL  0.75s cubic-bezier(0.34,1.56,0.64,1) 1.75s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-g          { clip-path: inset(24% 22% 38% 46%); animation: fromR  0.75s cubic-bezier(0.34,1.56,0.64,1) 2.25s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-top-text   { clip-path: inset(3%  5%  63% 5%);  animation: fromT  0.70s cubic-bezier(0.16,1,0.3,1) 2.85s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-bpm        { clip-path: inset(71% 28% 14% 28%); animation: zoomIn 0.68s cubic-bezier(0.34,1.56,0.64,1) 3.45s both, hideAtLock 0.01s linear 5.85s forwards; }
-    .p-sub-text   { clip-path: inset(72% 4%  1%  4%);  animation: fromB  0.70s cubic-bezier(0.16,1,0.3,1) 4.05s both, hideAtLock 0.01s linear 5.85s forwards; }
-
-    /* Mode sprite terpisah: nonaktifkan inset clip-path jika semua file ./parts/*.png siap */
-    .logo-stage.sprite-mode .part:not(.m-full) {
-      clip-path: none !important;
-    }
-
-    .m-full {
-      animation: lockFull 0.25s ease 5.85s forwards, finalBounce 0.8s cubic-bezier(0.22,1,0.36,1) 5.85s forwards;
-    }
-
-    .sheen {
-      position: absolute;
-      inset: -12% -65%;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: 0;
-      animation: sheenWrap 1.2s ease 6.1s 1;
-    }
-    .sheen::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 34%;
-      height: 100%;
-      background: linear-gradient(108deg, transparent 0%, rgba(255,255,255,0.88) 50%, transparent 100%);
-      transform: translate3d(-160%, 0, 0) skewX(-22deg);
-      animation: sheenGo 1.2s cubic-bezier(0.22,1,0.36,1) 6.1s 1;
-    }
-
-    @keyframes hideAtLock { to { opacity: 0; visibility: hidden; } }
-    @keyframes sheenWrap { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
-    @keyframes sheenGo { 0% { transform: translate3d(-160%,0,0) skewX(-22deg); } 100% { transform: translate3d(420%,0,0) skewX(-22deg); } }
-    @keyframes stageIn { 0% { opacity: 0; transform: scale(0.92) translateZ(0); } 100% { opacity: 1; transform: scale(1) translateZ(0); } }
-    @keyframes stageImpact { 0% { transform: scale(1) translateZ(0); } 14% { transform: scale(0.94) translateZ(0); } 38% { transform: scale(1.1) translateZ(0); } 68% { transform: scale(0.98) translateZ(0); } 100% { transform: scale(1) translateZ(0); } }
-    @keyframes fromTL { 0% { opacity: 0; transform: translate3d(-70px,-45px,0) rotate(-14deg) scale(0.85); } 100% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); } }
-    @keyframes fromTR { 0% { opacity: 0; transform: translate3d(70px,-45px,0) rotate(14deg) scale(0.85); } 100% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); } }
-    @keyframes fromBL { 0% { opacity: 0; transform: translate3d(-70px,45px,0) rotate(-12deg) scale(0.85); } 100% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); } }
-    @keyframes fromBR { 0% { opacity: 0; transform: translate3d(70px,45px,0) rotate(12deg) scale(0.85); } 100% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); } }
-    @keyframes fromL  { 0% { opacity: 0; transform: translate3d(-80px,0,0) scale(0.84); } 100% { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
-    @keyframes fromR  { 0% { opacity: 0; transform: translate3d(80px,0,0) scale(0.84); } 100% { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
-    @keyframes fromT  { 0% { opacity: 0; transform: translate3d(0,-55px,0) scale(0.92); } 100% { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
-    @keyframes fromB  { 0% { opacity: 0; transform: translate3d(0,55px,0) scale(0.92); } 100% { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
-    @keyframes zoomIn { 0% { opacity: 0; transform: scale(0.5); } 100% { opacity: 1; transform: scale(1); } }
-    @keyframes lockFull { to { opacity: 1; filter: drop-shadow(0 14px 28px rgba(15,23,42,0.14)); } }
-    @keyframes finalBounce { 0% { transform: scale(1) translateZ(0); } 38% { transform: scale(1.06) translateZ(0); } 100% { transform: scale(1.01) translateZ(0); } }
-
-    #frame-wrapper {
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      display: none;
       opacity: 0;
       visibility: hidden;
-      pointer-events: none;
-      z-index: 10;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
     }
-    #frame-wrapper.mounted { display: block; }
-    #frame-wrapper.ready { opacity: 1; visibility: visible; pointer-events: auto; }
-    iframe#app { width: 100%; height: 100%; border: 0; display: block; }
 
-    #fallback {
-      position: fixed;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      background: #ffffff;
-      z-index: 30;
+    #app-container.visible {
+      opacity: 1;
+      visibility: visible;
     }
-    .fallback-card {
-      background: var(--white);
-      padding: 40px 30px;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-      max-width: 420px;
+
+    #app-frame {
       width: 100%;
-      border-top: 5px solid var(--primary);
+      height: 100%;
+      border: none;
     }
-    .fallback-icon {
-      width: 60px; height: 60px; background: #eff6ff; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
-    }
-    .fallback-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
-    .fallback-card p { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-bottom: 24px; }
-    .btn-primary {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 14px; background: var(--primary); color: var(--white);
-      border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
   </style>
 </head>
 <body>
 
-  <div id="loader">
-    <div id="fx-burst" class="fx-burst" aria-hidden="true">
-      <div class="shockwave"></div>
-      <div class="shockwave gold"></div>
-      <span class="spark"></span><span class="spark alt"></span><span class="spark green"></span>
-      <span class="spark"></span><span class="spark alt"></span><span class="spark green"></span>
-      <span class="spark"></span><span class="spark alt"></span><span class="spark green"></span>
-      <span class="spark"></span><span class="spark alt"></span><span class="spark green"></span>
-    </div>
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="logo-stage">
 
-    <div id="logo-stage" class="logo-stage" aria-label="Memuat BPM 7G">
-      <img class="part p-pen part-img" data-part="pen" decoding="async" alt="" />
-      <img class="part p-book-sm part-img" data-part="book-sm" decoding="async" alt="" />
-      <img class="part p-compass part-img" data-part="compass" decoding="async" alt="" />
-      <img class="part p-protractor part-img" data-part="protractor" decoding="async" alt="" />
-      <img class="part p-laurels part-img" data-part="laurels" decoding="async" alt="" />
-      <img class="part p-book-open part-img" data-part="book-open" decoding="async" alt="" />
-      <img class="part p-7 part-img" data-part="7" decoding="async" alt="" />
-      <img class="part p-g part-img" data-part="g" decoding="async" alt="" />
-      <img class="part p-top-text part-img" data-part="top-text" decoding="async" alt="" />
-      <img class="part p-bpm part-img" data-part="bpm" decoding="async" alt="" />
-      <img class="part p-sub-text part-img" data-part="sub-text" decoding="async" alt="" />
-      <img class="part m-full logo-full" decoding="async" alt="Logo BPM 7G" />
-      <div id="sheen" class="sheen" aria-hidden="true"></div>
+      <!-- Teks Melengkung Atas: GREAT GENERATION -->
+      <div class="part part-top-arc">
+        <svg class="arc-svg" viewBox="0 0 400 400">
+          <defs>
+            <path id="topArc" d="M 38,165 A 170,150 0 0,1 362,165" />
+          </defs>
+          <text class="arc-text-top">
+            <textPath href="#topArc" startOffset="50%" text-anchor="middle">
+              GREAT GENERATION
+            </textPath>
+          </text>
+        </svg>
+      </div>
+
+      <!-- Ikon-ikon Samping -->
+      <div class="part part-pena"><img src="./pena.png" alt="Pena" /></div>
+      <div class="part part-buku-kecil"><img src="./buku-kecil.png" alt="Buku Kecil" /></div>
+      <div class="part part-jangka"><img src="./jangka.png" alt="Jangka" /></div>
+      <div class="part part-busur"><img src="./busur.png" alt="Busur" /></div>
+
+      <!-- Daun Kiri & Kanan -->
+      <div class="part part-daun-kiri"><img src="./daun-kiri.png" alt="Daun Kiri" /></div>
+      <div class="part part-daun-kanan"><img src="./daun-kanan.png" alt="Daun Kanan" /></div>
+
+      <!-- Angka 7 & Huruf G -->
+      <div class="part part-7"><img src="./7.png" alt="Angka 7" /></div>
+      <div class="part part-g"><img src="./G.png" alt="Huruf G" /></div>
+
+      <!-- Buku Besar -->
+      <div class="part part-buku-besar"><img src="./buku-besar.png" alt="Buku Besar" /></div>
+
+      <!-- Tulisan BPM -->
+      <div class="part part-bpm"><img src="./bpm.png" alt="BPM" /></div>
+
+      <!-- Teks Melengkung Bawah: BUKU PENGHUBUNG MURID -->
+      <div class="part part-bottom-arc">
+        <svg class="arc-svg" viewBox="0 0 400 400">
+          <defs>
+            <path id="bottomArc" d="M 28,245 A 178,165 0 0,0 372,245" />
+          </defs>
+          <text class="arc-text-bottom">
+            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
+              <tspan class="orange-letter">B</tspan>UKU <tspan class="orange-letter">P</tspan>ENGHUBUNG <tspan class="orange-letter">M</tspan>URID
+            </textPath>
+          </text>
+        </svg>
+      </div>
+
     </div>
   </div>
 
-  <div id="frame-wrapper" aria-hidden="true">
+  <!-- HALAMAN UTAMA (IFRAME) -->
+  <div id="app-container">
     <iframe
-      id="app"
-      data-src="https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec"
-      title="BPM 7G - Buku Penghubung Murid"
-      referrerpolicy="no-referrer-when-downgrade"
-      allow="downloads; web-share"
-      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-modals"
+      id="app-frame"
+      src="https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec"
+      allow="camera; microphone; geolocation"
+      loading="eager"
     ></iframe>
   </div>
 
-  <div id="fallback" role="alert">
-    <div class="fallback-card">
-      <div class="fallback-icon">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <path d="M9 15h6"/><path d="M9 11h6"/>
-        </svg>
-      </div>
-      <h2>BPM 7G</h2>
-      <p>Jika halaman belum termuat otomatis, silakan klik tombol di bawah untuk membuka Buku Penghubung Murid pada tab baru.</p>
-      <a id="fallback-link" href="https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec" target="_blank" rel="noopener noreferrer" class="btn-primary">
-        Buka BPM 7G
-      </a>
-    </div>
-  </div>
-
   <script>
-    (function () {
-      const LOGO_URL = "./logo-bpm.png";
-      const FALLBACK_LOGO_URL = "https://raw.githubusercontent.com/khotibulumam0012999-star/BPM-7Great/main/logo-bpm.png";
-      const PARTS_DIR = "./parts/";
+    const preloader = document.getElementById('preloader');
+    const appContainer = document.getElementById('app-container');
 
-      const stage = document.getElementById('logo-stage');
-      const fullImg = document.querySelector('.logo-full');
-      const partImgs = document.querySelectorAll('.part-img');
+    // Total durasi animasi preloader: 8 detik (8000 ms)
+    const PRELOADER_DURATION = 8000;
 
-      fullImg.addEventListener('error', function () {
-        if (fullImg.src !== FALLBACK_LOGO_URL) fullImg.src = FALLBACK_LOGO_URL;
-      }, { once: true });
-      fullImg.src = LOGO_URL;
-
-      // Uji apakah ./parts/ tersedia; jika tidak, pakai 1 fallback clip-path dari LOGO_URL tanpa menumpuk error
-      let spriteReady = 0;
-      let spriteFailed = false;
-
-      partImgs.forEach(function (img) {
-        const name = img.getAttribute('data-part');
-        img.addEventListener('load', function () {
-          if (spriteFailed) return;
-          spriteReady += 1;
-          if (spriteReady === partImgs.length) stage.classList.add('sprite-mode');
-        }, { once: true });
-
-        img.addEventListener('error', function () {
-          if (spriteFailed) {
-            img.style.display = 'none';
-            return;
-          }
-          spriteFailed = true;
-          partImgs.forEach(function (target) {
-            if (target.dataset.fallbackApplied) return;
-            target.dataset.fallbackApplied = '1';
-            target.src = LOGO_URL;
-          });
-        }, { once: true });
-
-        img.src = PARTS_DIR + name + ".png";
-      });
-
-      const sheenEl = document.getElementById('sheen');
-      if (sheenEl) sheenEl.addEventListener('animationend', function () { sheenEl.remove(); }, { once: true });
-      const fxBurst = document.getElementById('fx-burst');
-      if (fxBurst) setTimeout(function () { fxBurst.remove(); }, 7250);
-
-      const GAS_URL = "https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec";
-      const loader = document.getElementById('loader');
-      const frameWrapper = document.getElementById('frame-wrapper');
-      const frame = document.getElementById('app');
-      const fallback = document.getElementById('fallback');
-
-      const ANIM_DURATION = 8000;
-      const FADE_DURATION = 550;
-      const startPerf = performance.now();
-      let animationFinished = false;
-      let frameLoaded = false;
-      let fallbackTimer = null;
-
-      frame.removeAttribute('src');
-      document.getElementById('fallback-link').setAttribute('href', GAS_URL);
-
-      frame.addEventListener('load', function () {
-        if (!animationFinished) return;
-        frameLoaded = true;
-        clearTimeout(fallbackTimer);
-      });
-
-      frame.addEventListener('error', function () {
-        clearTimeout(fallbackTimer);
-        if (animationFinished && loader.style.display === 'none') fallback.style.display = 'flex';
-      });
-
-      function unlockPortal() {
-        const elapsed = performance.now() - startPerf;
-        if (elapsed < ANIM_DURATION - 20) {
-          setTimeout(unlockPortal, ANIM_DURATION - elapsed);
-          return;
-        }
-        animationFinished = true;
-        frameWrapper.classList.add('mounted');
-        frameWrapper.setAttribute('aria-hidden', 'false');
-        const targetSrc = frame.getAttribute('data-src');
-        if (targetSrc && !frame.getAttribute('src')) frame.setAttribute('src', targetSrc);
-
-        requestAnimationFrame(function () {
-          frameWrapper.classList.add('ready');
-          loader.classList.add('hide');
-        });
-
-        setTimeout(function () {
-          loader.style.display = 'none';
-          fallbackTimer = setTimeout(function () {
-            if (!frameLoaded) {
-              frameWrapper.classList.remove('ready');
-              fallback.style.display = 'flex';
-            }
-          }, 8000);
-        }, FADE_DURATION);
-      }
-
-      setTimeout(unlockPortal, ANIM_DURATION);
-    })();
+    setTimeout(() => {
+      preloader.classList.add('hidden');
+      appContainer.classList.add('visible');
+    }, PRELOADER_DURATION);
   </script>
+
 </body>
 </html>
