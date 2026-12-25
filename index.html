@@ -2,1003 +2,621 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>BPM 7-Great</title>
-  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/9805/9805578.png" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPM 7G</title>
+  <meta name="description" content="Buku Penghubung Murid Kelas 7G - Great Generation." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --bg-light: #ffffff;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --white: #ffffff;
     }
 
-    html,
-    body {
-      width: 100%;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
       height: 100%;
-      background: #19313A;
-      font-family: 'Segoe UI', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: var(--text-dark);
       overflow: hidden;
     }
 
-    .container {
-      width: 100%;
-      height: 100vh;
-      height: -webkit-fill-available;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .iframe-container {
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: #19313A;
-    }
-
-
-    /* ========================================
-       LOADING SCREEN
-       DARK EDUCATIONAL GLASSMORPHISM
-       ======================================== */
-
-    .loading {
+    /* ==========================================================
+       PRELOADER 21 PECAHAN + POWER WOW RINGAN (8 DETIK, GPU-ONLY)
+       ========================================================== */
+    #loader {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-
       display: flex;
       align-items: center;
       justify-content: center;
-
-      background:
-        radial-gradient(
-          circle at 8% 20%,
-          rgba(49, 86, 106, 0.42),
-          transparent 30%
-        ),
-        radial-gradient(
-          circle at 92% 72%,
-          rgba(181, 154, 85, 0.30),
-          transparent 27%
-        ),
-        radial-gradient(
-          circle at 55% 0%,
-          rgba(36, 71, 90, 0.35),
-          transparent 34%
-        ),
-        linear-gradient(
-          135deg,
-          #19313A 0%,
-          #18343E 48%,
-          #203E47 100%
-        );
-
-      z-index: 10;
-
-      transition:
-        opacity 0.6s ease,
-        visibility 0.6s ease;
+      background: #ffffff;
+      z-index: 50;
+      overflow: hidden;
+      contain: strict;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
     }
 
-    .loading.hidden {
+    #loader.hide {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-
-    /* ========================================
-       BACKGROUND LIGHT
-       ======================================== */
-
-    .background-glow {
+    /* Efek ledakan energi ringan saat impact (tanpa garis melingkar statis) */
+    .fx-burst {
       position: absolute;
-      border-radius: 50%;
+      width: min(320px, 80vw);
+      aspect-ratio: 1 / 1;
       pointer-events: none;
-      filter: blur(5px);
-    }
-
-    .glow-left {
-      width: 260px;
-      height: 260px;
-      left: -130px;
-      top: 5%;
-
-      background: rgba(49, 86, 106, 0.22);
-    }
-
-    .glow-right {
-      width: 330px;
-      height: 330px;
-      right: -150px;
-      bottom: -100px;
-
-      background: rgba(181, 154, 85, 0.18);
-    }
-
-    .glow-top {
-      width: 180px;
-      height: 180px;
-      right: 20%;
-      top: -100px;
-
-      background: rgba(59, 91, 105, 0.15);
-    }
-
-
-    /* ========================================
-       FLOATING INFORMATION ICONS
-       ======================================== */
-
-    .floating-icon {
-      position: absolute;
-
-      width: 43px;
-      height: 43px;
-
       display: flex;
       align-items: center;
       justify-content: center;
-
-      border-radius: 14px;
-
-      background: rgba(255, 255, 255, 0.07);
-
-      border: 1px solid rgba(255, 255, 255, 0.13);
-
-      box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-
-      font-size: 19px;
-
-      animation: floating 4s ease-in-out infinite;
-
-      opacity: 0.8;
+      z-index: 1;
     }
 
-    .floating-one {
-      top: 15%;
-      left: 17%;
-      animation-delay: 0s;
+    .shockwave {
+      position: absolute;
+      width: 70%;
+      height: 70%;
+      border-radius: 50%;
+      border: 2.5px solid rgba(37, 99, 235, 0.72);
+      opacity: 0;
+      transform: scale(0.45) translateZ(0);
+      will-change: transform, opacity;
+      animation: shockBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) 5.95s 1;
     }
 
-    .floating-two {
-      top: 19%;
-      right: 18%;
-      animation-delay: 1s;
+    .shockwave.gold {
+      border-width: 2px;
+      border-color: rgba(245, 158, 11, 0.78);
+      animation: shockBurstGold 1.05s cubic-bezier(0.16, 1, 0.3, 1) 6.06s 1;
     }
 
-    .floating-three {
-      bottom: 17%;
-      left: 19%;
-      animation-delay: 1.8s;
+    .spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      border-radius: 50%;
+      background: #2563eb;
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: sparkShot 0.8s cubic-bezier(0.16, 1, 0.3, 1) 5.96s 1;
     }
 
-    .floating-four {
-      bottom: 14%;
-      right: 18%;
-      animation-delay: 2.6s;
+    .spark.alt { background: #f59e0b; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+    .spark.green { background: #16a34a; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; }
+
+    .spark:nth-of-type(3)  { --dx: 0px;    --dy: -172px; }
+    .spark:nth-of-type(4)  { --dx: 88px;   --dy: -150px; }
+    .spark:nth-of-type(5)  { --dx: 152px;  --dy: -84px;  }
+    .spark:nth-of-type(6)  { --dx: 174px;  --dy: 0px;    }
+    .spark:nth-of-type(7)  { --dx: 152px;  --dy: 86px;   }
+    .spark:nth-of-type(8)  { --dx: 84px;   --dy: 150px;  }
+    .spark:nth-of-type(9)  { --dx: 0px;    --dy: 170px;  }
+    .spark:nth-of-type(10) { --dx: -86px;  --dy: 148px;  }
+    .spark:nth-of-type(11) { --dx: -152px; --dy: 84px;   }
+    .spark:nth-of-type(12) { --dx: -174px; --dy: 0px;    }
+    .spark:nth-of-type(13) { --dx: -150px; --dy: -86px;  }
+    .spark:nth-of-type(14) { --dx: -84px;  --dy: -152px; }
+
+    @keyframes shockBurst {
+      0%   { opacity: 0; transform: scale(0.45) translateZ(0); }
+      18%  { opacity: 0.9; }
+      100% { opacity: 0; transform: scale(2.05) translateZ(0); }
+    }
+    @keyframes shockBurstGold {
+      0%   { opacity: 0; transform: scale(0.42) translateZ(0); }
+      22%  { opacity: 0.85; }
+      100% { opacity: 0; transform: scale(2.35) translateZ(0); }
+    }
+    @keyframes sparkShot {
+      0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
+      18%  { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(1.1); }
     }
 
-    @keyframes floating {
-
-      0%,
-      100% {
-        transform: translateY(0) rotate(0deg);
-      }
-
-      50% {
-        transform: translateY(-9px) rotate(3deg);
-      }
-
-    }
-
-
-    /* ========================================
-       MAIN CARD
-       ======================================== */
-
-    .loading-content {
+    /* Wadah murni logo dengan impact recoil */
+    .logo-stage {
       position: relative;
-      z-index: 5;
+      width: min(320px, 80vw);
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      opacity: 0;
+      transform: scale(0.92) translateZ(0);
+      will-change: transform, opacity;
+      z-index: 2;
+      animation:
+        stageIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
+        stageImpact 0.85s cubic-bezier(0.22, 1, 0.36, 1) 5.88s forwards;
+    }
 
-      width: min(90%, 460px);
+    .piece {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      opacity: 0;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
 
-      padding: 38px 30px 34px;
+    /* --- 21 PECAHAN LOGO BPM 7G (8 teks/angka + 13 elemen lainnya) --- */
 
-      display: flex;
+    /* 1-2: GREAT & GENERATION (teks melengkung atas) */
+    .p-great {
+      clip-path: polygon(10% 30%, 26% 10%, 40% 5%, 41% 20%, 28% 24%, 20% 34%);
+      animation: fromTopLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+    .p-generation {
+      clip-path: polygon(40% 5%, 74% 8%, 90% 28%, 81% 34%, 69% 21%, 41% 20%);
+      animation: fromTopRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+    }
+
+    /* 3-4: Bintang kiri & kanan */
+    .p-star-l {
+      clip-path: polygon(10% 30%, 22% 30%, 22% 41%, 10% 41%);
+      transform-origin: 16% 35%;
+      animation: starSpin 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s forwards;
+    }
+    .p-star-r {
+      clip-path: polygon(78% 30%, 90% 30%, 90% 41%, 78% 41%);
+      transform-origin: 84% 35%;
+      animation: starSpin 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) 0.82s forwards;
+    }
+
+    /* 5-6: Angka 7 & Huruf G */
+    .p-7 {
+      clip-path: polygon(25% 26%, 51% 26%, 47% 61%, 25% 61%);
+      animation: fromLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+    }
+    .p-g {
+      clip-path: polygon(46% 31%, 73% 31%, 73% 61%, 42% 61%);
+      animation: fromRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
+    }
+
+    /* 7-8: Api Obor & Topi Toga */
+    .p-flame {
+      clip-path: polygon(41% 14%, 55% 14%, 55% 29%, 41% 29%);
+      animation: popScale 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.6s forwards;
+    }
+    .p-toga {
+      clip-path: polygon(54% 25%, 75% 25%, 75% 43%, 54% 43%);
+      animation: fromTopRight 0.72s cubic-bezier(0.16, 1, 0.3, 1) 1.85s forwards;
+    }
+
+    /* 9-10: Daun hijau kiri & kanan */
+    .p-laurel-l {
+      clip-path: polygon(18% 38%, 35% 38%, 35% 63%, 18% 63%);
+      animation: fromLeft 0.75s cubic-bezier(0.16, 1, 0.3, 1) 2.1s forwards;
+    }
+    .p-laurel-r {
+      clip-path: polygon(65% 38%, 82% 38%, 82% 63%, 65% 63%);
+      animation: fromRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) 2.32s forwards;
+    }
+
+    /* 11-14: 4 Ikon edukasi samping */
+    .p-pen {
+      clip-path: polygon(4% 40%, 20% 40%, 20% 56%, 4% 56%);
+      animation: fromTopLeft 0.72s cubic-bezier(0.16, 1, 0.3, 1) 2.55s forwards;
+    }
+    .p-compass {
+      clip-path: polygon(78% 37%, 96% 37%, 96% 54%, 78% 54%);
+      animation: fromTopRight 0.72s cubic-bezier(0.16, 1, 0.3, 1) 2.75s forwards;
+    }
+    .p-small-book {
+      clip-path: polygon(11% 61%, 28% 61%, 28% 76%, 11% 76%);
+      animation: fromBottomRight 0.72s cubic-bezier(0.16, 1, 0.3, 1) 2.95s forwards;
+    }
+    .p-protractor {
+      clip-path: polygon(72% 61%, 90% 61%, 90% 74%, 72% 74%);
+      animation: fromBottomRight 0.72s cubic-bezier(0.16, 1, 0.3, 1) 3.15s forwards;
+    }
+
+    /* 15-17: Buku terbuka kiri, kanan, dan punggung/dasar tengah */
+    .p-book-l {
+      clip-path: polygon(27% 52%, 50% 52%, 50% 68%, 27% 68%);
+      animation: fromLeft 0.75s cubic-bezier(0.16, 1, 0.3, 1) 3.4s forwards;
+    }
+    .p-book-r {
+      clip-path: polygon(50% 52%, 73% 52%, 73% 68%, 50% 68%);
+      animation: fromRight 0.75s cubic-bezier(0.16, 1, 0.3, 1) 3.6s forwards;
+    }
+    .p-spine {
+      clip-path: polygon(35% 65%, 65% 65%, 65% 74%, 35% 74%);
+      animation: fromBottom 0.65s cubic-bezier(0.16, 1, 0.3, 1) 3.82s forwards;
+    }
+
+    /* 18: BPM */
+    .p-bpm {
+      clip-path: polygon(33% 71%, 67% 71%, 67% 84%, 33% 84%);
+      animation: popScale 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 4.15s forwards;
+    }
+
+    /* 19-21: BUKU, PENGHUBUNG, MURID (teks melengkung bawah) */
+    .p-buku {
+      clip-path: polygon(10% 70%, 30% 79%, 28% 93%, 10% 82%);
+      animation: snapLeft 0.68s cubic-bezier(0.16, 1, 0.3, 1) 4.65s forwards;
+    }
+    .p-penghubung {
+      clip-path: polygon(28% 82%, 72% 82%, 72% 97%, 28% 97%);
+      animation: fromBottom 0.68s cubic-bezier(0.16, 1, 0.3, 1) 4.95s forwards;
+    }
+    .p-murid {
+      clip-path: polygon(70% 79%, 90% 70%, 90% 82%, 72% 93%);
+      animation: snapRight 0.68s cubic-bezier(0.16, 1, 0.3, 1) 5.25s forwards;
+    }
+
+    /* Kunci penuh setelah semua 21 pecahan menyatu */
+    .p-full {
+      animation:
+        lockFull 0.25s ease 5.95s forwards,
+        finalBounce 0.8s cubic-bezier(0.22, 1, 0.36, 1) 5.95s forwards;
+    }
+
+    /* Sapuan kilau diagonal lewat penuh tanpa pernah berhenti */
+    .sheen {
+      position: absolute;
+      inset: -12% -65%;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      animation: sheenWrap 1.2s ease 6.2s 1;
+    }
+    .sheen::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 34%;
+      height: 100%;
+      background: linear-gradient(
+        108deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.88) 50%,
+        transparent 100%
+      );
+      transform: translate3d(-160%, 0, 0) skewX(-22deg);
+      will-change: transform;
+      animation: sheenGo 1.2s cubic-bezier(0.22, 1, 0.36, 1) 6.2s 1;
+    }
+
+    @keyframes sheenWrap {
+      0%   { opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes sheenGo {
+      0%   { transform: translate3d(-160%, 0, 0) skewX(-22deg); }
+      100% { transform: translate3d(420%, 0, 0) skewX(-22deg); }
+    }
+
+    @keyframes stageIn {
+      0%   { opacity: 0; transform: scale(0.92) translateZ(0); }
+      100% { opacity: 1; transform: scale(1) translateZ(0); }
+    }
+    @keyframes stageImpact {
+      0%   { transform: scale(1) translateZ(0); }
+      14%  { transform: scale(0.94) translateZ(0); }
+      38%  { transform: scale(1.1) translateZ(0); }
+      68%  { transform: scale(0.98) translateZ(0); }
+      100% { transform: scale(1) translateZ(0); }
+    }
+
+    @keyframes fromBottom {
+      0%   { opacity: 0; transform: translate3d(0, 76px, 0) scaleX(0.32); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scaleX(1); }
+    }
+    @keyframes fromTopLeft {
+      0%   { opacity: 0; transform: translate3d(-92px, -58px, 0) rotate(-36deg) scale(0.72); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes fromTopRight {
+      0%   { opacity: 0; transform: translate3d(92px, -54px, 0) rotate(36deg) scale(0.72); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes fromBottomRight {
+      0%   { opacity: 0; transform: translate3d(88px, 58px, 0) rotate(32deg) scale(0.72); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes fromLeft {
+      0%   { opacity: 0; transform: translate3d(-102px, -14px, 0) scale(0.72); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes fromRight {
+      0%   { opacity: 0; transform: translate3d(102px, -16px, 0) scale(0.72); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes popScale {
+      0%   { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.28); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes starSpin {
+      0%   { opacity: 0; transform: translate3d(0, -32px, 0) rotate(-170deg) scale(0.18); }
+      68%  { opacity: 1; transform: translate3d(0, 0, 0) rotate(16deg) scale(1.26); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+    @keyframes snapLeft {
+      0%   { opacity: 0; transform: translate3d(-56px, 18px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes snapRight {
+      0%   { opacity: 0; transform: translate3d(56px, 18px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes lockFull {
+      to { opacity: 1; filter: drop-shadow(0 14px 28px rgba(15, 23, 42, 0.14)); }
+    }
+    @keyframes finalBounce {
+      0%   { transform: scale(1) translateZ(0); }
+      38%  { transform: scale(1.06) translateZ(0); }
+      100% { transform: scale(1.01) translateZ(0); }
+    }
+
+    /* --- IFRAME WRAPPER (TERKUNCI KETAT SAMPAI ANIMASI 8 DETIK SELESAI) --- */
+    #frame-wrapper {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      display: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.5s ease;
+    }
+
+    #frame-wrapper.mounted {
+      display: block;
+    }
+
+    #frame-wrapper.ready {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    iframe#app {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* --- FALLBACK UI --- */
+    #fallback {
+      position: fixed;
+      inset: 0;
+      display: none;
       flex-direction: column;
       align-items: center;
-
+      justify-content: center;
+      padding: 24px;
       text-align: center;
-
-      background: rgba(255, 255, 255, 0.075);
-
-      border: 1px solid rgba(255, 255, 255, 0.14);
-
-      border-radius: 32px;
-
-      box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.10);
-
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-
-      animation: cardAppear 0.8s ease-out;
+      background: #ffffff;
+      z-index: 30;
     }
 
-    @keyframes cardAppear {
-
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.97);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-
+    .fallback-card {
+      background: var(--white);
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      max-width: 420px;
+      width: 100%;
+      border-top: 5px solid var(--primary);
     }
 
-
-    /* ========================================
-       KNOWLEDGE ORBIT
-       ======================================== */
-
-    .knowledge-loader {
-      position: relative;
-
-      width: 170px;
-      height: 170px;
-
-      margin-bottom: 23px;
-
+    .fallback-icon {
+      width: 60px;
+      height: 60px;
+      background: #eff6ff;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 0 auto 20px auto;
     }
 
-    .orbit {
-      position: absolute;
+    .fallback-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+    .fallback-card p { font-size: 14px; line-height: 1.5; color: var(--text-muted); margin-bottom: 24px; }
 
-      width: 150px;
-      height: 150px;
-
-      border: 1.5px solid rgba(181, 154, 85, 0.28);
-
-      border-radius: 50%;
-
-      animation: rotateOrbit 8s linear infinite;
-    }
-
-    .orbit::after {
-      content: "";
-
-      position: absolute;
-
-      width: 9px;
-      height: 9px;
-
-      top: -5px;
-      left: 50%;
-
-      transform: translateX(-50%);
-
-      border-radius: 50%;
-
-      background: #C6A85D;
-
-      box-shadow:
-        0 0 0 5px rgba(198, 168, 93, 0.10),
-        0 0 18px rgba(198, 168, 93, 0.50);
-    }
-
-
-    .orbit-inner {
-      position: absolute;
-
-      width: 112px;
-      height: 112px;
-
-      border: 1.5px solid rgba(130, 170, 185, 0.30);
-
-      border-radius: 50%;
-
-      animation: rotateOrbitReverse 6s linear infinite;
-    }
-
-    .orbit-inner::after {
-      content: "";
-
-      position: absolute;
-
-      width: 8px;
-      height: 8px;
-
-      right: -4px;
-      top: 50%;
-
-      transform: translateY(-50%);
-
-      border-radius: 50%;
-
-      background: #8FB4C3;
-
-      box-shadow:
-        0 0 0 5px rgba(143, 180, 195, 0.10),
-        0 0 18px rgba(143, 180, 195, 0.40);
-    }
-
-    @keyframes rotateOrbit {
-
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-
-    }
-
-    @keyframes rotateOrbitReverse {
-
-      from {
-        transform: rotate(360deg);
-      }
-
-      to {
-        transform: rotate(0deg);
-      }
-
-    }
-
-
-    /* ========================================
-       CENTRAL GLOBE
-       ======================================== */
-
-    .globe {
-
-      position: relative;
-
-      width: 65px;
-      height: 65px;
-
+    .btn-primary {
       display: flex;
       align-items: center;
       justify-content: center;
-
-      border-radius: 50%;
-
-      background:
-        linear-gradient(
-          145deg,
-          #527D8B,
-          #315C6B 48%,
-          #24475A
-        );
-
-      border: 1px solid rgba(255, 255, 255, 0.16);
-
-      box-shadow:
-        0 15px 35px rgba(0, 0, 0, 0.28),
-        inset 5px 5px 12px rgba(255, 255, 255, 0.12),
-        inset -5px -5px 12px rgba(0, 0, 0, 0.18);
-
-      animation: globePulse 3s ease-in-out infinite;
-    }
-
-    .globe::before {
-      content: "";
-
-      position: absolute;
-
-      width: 45px;
-      height: 45px;
-
-      border: 1.5px solid rgba(255, 255, 255, 0.52);
-
-      border-radius: 50%;
-    }
-
-    .globe::after {
-      content: "";
-
-      position: absolute;
-
-      width: 52px;
-      height: 20px;
-
-      border-top: 1.5px solid rgba(255, 255, 255, 0.48);
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.48);
-
-      border-radius: 50%;
-    }
-
-    .globe-symbol {
-      position: relative;
-      z-index: 2;
-
-      color: rgba(255, 255, 255, 0.90);
-
-      font-size: 27px;
-
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 10px;
+      text-decoration: none;
       font-weight: 600;
+      font-size: 15px;
     }
-
-    @keyframes globePulse {
-
-      0%,
-      100% {
-        transform: scale(1);
-      }
-
-      50% {
-        transform: scale(1.05);
-      }
-
-    }
-
-
-    /* ========================================
-       KNOWLEDGE ICONS
-       ======================================== */
-
-    .knowledge-icon {
-      position: absolute;
-
-      width: 36px;
-      height: 36px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      border-radius: 12px;
-
-      background: rgba(255, 255, 255, 0.09);
-
-      border: 1px solid rgba(255, 255, 255, 0.14);
-
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.16);
-
-      font-size: 17px;
-
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-
-      animation: iconFloat 3s ease-in-out infinite;
-    }
-
-    .icon-book {
-      top: 0;
-      left: 12px;
-      animation-delay: 0.3s;
-    }
-
-    .icon-light {
-      top: 14px;
-      right: 2px;
-      animation-delay: 0.8s;
-    }
-
-    .icon-document {
-      bottom: 6px;
-      right: 15px;
-      animation-delay: 1.3s;
-    }
-
-    .icon-star {
-      bottom: 5px;
-      left: 13px;
-      animation-delay: 1.8s;
-    }
-
-    .icon-chart {
-      top: 50%;
-      left: -2px;
-      animation-delay: 2.2s;
-    }
-
-    @keyframes iconFloat {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-5px);
-      }
-
-    }
-
-
-    /* ========================================
-       BRAND
-       ======================================== */
-
-    .brand {
-
-      font-size: 1.55rem;
-
-      font-weight: 800;
-
-      letter-spacing: 0.5px;
-
-      color: #F4F5F6;
-
-      margin-bottom: 5px;
-    }
-
-    .brand-subtitle {
-
-      color: #B9C8CF;
-
-      font-size: 0.84rem;
-
-      font-weight: 500;
-
-      letter-spacing: 0.7px;
-
-      margin-bottom: 25px;
-    }
-
-
-    /* ========================================
-       LOADING TEXT
-       ======================================== */
-
-    .loading-text {
-
-      font-size: 0.92rem;
-
-      font-weight: 600;
-
-      color: #D5DEE2;
-
-      letter-spacing: 0.2px;
-    }
-
-    .loading-text::after {
-
-      content: '';
-
-      animation: dots 2s infinite;
-    }
-
-    @keyframes dots {
-
-      0%,
-      20% {
-        content: '';
-      }
-
-      40% {
-        content: '.';
-      }
-
-      60% {
-        content: '..';
-      }
-
-      80%,
-      100% {
-        content: '...';
-      }
-
-    }
-
-
-    /* ========================================
-       PROGRESS BAR
-       ======================================== */
-
-    .progress-container {
-
-      width: 190px;
-
-      height: 4px;
-
-      margin-top: 15px;
-
-      overflow: hidden;
-
-      border-radius: 20px;
-
-      background: rgba(255, 255, 255, 0.10);
-    }
-
-    .progress-bar {
-
-      width: 45%;
-
-      height: 100%;
-
-      border-radius: 20px;
-
-      background:
-        linear-gradient(
-          90deg,
-          #7C9EAA,
-          #B59A55,
-          #D1B66A
-        );
-
-      animation:
-        loadingProgress 1.6s ease-in-out infinite;
-    }
-
-    @keyframes loadingProgress {
-
-      0% {
-        transform: translateX(-120%);
-      }
-
-      50% {
-        transform: translateX(100%);
-      }
-
-      100% {
-        transform: translateX(320%);
-      }
-
-    }
-
-
-    /* ========================================
-       MOBILE
-       ======================================== */
-
-    @media (max-width: 480px) {
-
-      .loading-content {
-
-        width: 88%;
-
-        padding: 32px 22px 28px;
-
-        border-radius: 27px;
-      }
-
-      .knowledge-loader {
-
-        transform: scale(0.92);
-
-        margin-bottom: 18px;
-      }
-
-      .brand {
-
-        font-size: 1.35rem;
-      }
-
-      .brand-subtitle {
-
-        font-size: 0.75rem;
-
-        margin-bottom: 22px;
-      }
-
-      .loading-text {
-
-        font-size: 0.85rem;
-      }
-
-      .floating-icon {
-
-        width: 36px;
-        height: 36px;
-
-        font-size: 17px;
-      }
-
-    }
-
+    .btn-primary:hover { background: var(--primary-dark); }
   </style>
 </head>
-
 <body>
 
-  <div class="container">
-
-    <!-- ========================================
-         LOADING SCREEN
-         ======================================== -->
-
-    <div class="loading" id="loading">
-
-      <!-- Background Glow -->
-      <div class="background-glow glow-left"></div>
-      <div class="background-glow glow-right"></div>
-      <div class="background-glow glow-top"></div>
-
-
-      <!-- Floating Knowledge Icons -->
-
-      <div class="floating-icon floating-one">
-        📚
-      </div>
-
-      <div class="floating-icon floating-two">
-        💡
-      </div>
-
-      <div class="floating-icon floating-three">
-        📄
-      </div>
-
-      <div class="floating-icon floating-four">
-        ⭐
-      </div>
-
-
-      <!-- Main Card -->
-
-      <div class="loading-content">
-
-        <!-- Knowledge Orbit -->
-
-        <div class="knowledge-loader">
-
-          <div class="orbit"></div>
-
-          <div class="orbit-inner"></div>
-
-
-          <div class="knowledge-icon icon-book">
-            📖
-          </div>
-
-          <div class="knowledge-icon icon-light">
-            💡
-          </div>
-
-          <div class="knowledge-icon icon-document">
-            📄
-          </div>
-
-          <div class="knowledge-icon icon-star">
-            ⭐
-          </div>
-
-          <div class="knowledge-icon icon-chart">
-            📊
-          </div>
-
-
-          <!-- Globe -->
-
-          <div class="globe">
-
-            <span class="globe-symbol">
-              ◉
-            </span>
-
-          </div>
-
-        </div>
-
-
-        <!-- Brand -->
-
-        <div class="brand">
-          BPM 7-Great
-        </div>
-
-        <div class="brand-subtitle">
-          Buku Penghubung Murid 7G Spegatuh
-        </div>
-
-
-        <!-- Loading -->
-
-        <div class="loading-text">
-          Memuat Aplikasi
-        </div>
-
-        <div class="progress-container">
-
-          <div class="progress-bar"></div>
-
-        </div>
-
-      </div>
-
+  <div id="loader">
+    <!-- Efek Power Wow Ringan (muncul sesaat di detik 5.95s lalu otomatis dihapus) -->
+    <div id="fx-burst" class="fx-burst" aria-hidden="true">
+      <div class="shockwave"></div>
+      <div class="shockwave gold"></div>
+      <span class="spark"></span>
+      <span class="spark alt"></span>
+      <span class="spark green"></span>
+      <span class="spark"></span>
+      <span class="spark alt"></span>
+      <span class="spark green"></span>
+      <span class="spark"></span>
+      <span class="spark alt"></span>
+      <span class="spark green"></span>
+      <span class="spark"></span>
+      <span class="spark alt"></span>
+      <span class="spark green"></span>
     </div>
 
-
-    <!-- ========================================
-         IFRAME APLIKASI
-         TIDAK DIUBAH
-         ======================================== -->
-
-    <div class="iframe-container">
-
-      <iframe
-        id="appFrame"
-        src=""
-        allow="fullscreen; camera; microphone"
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads">
-      </iframe>
-
+    <div class="logo-stage" aria-label="Memuat BPM 7G">
+      <img class="piece p-great logo-img" decoding="async" alt="" />
+      <img class="piece p-generation logo-img" decoding="async" alt="" />
+      <img class="piece p-star-l logo-img" decoding="async" alt="" />
+      <img class="piece p-star-r logo-img" decoding="async" alt="" />
+      <img class="piece p-7 logo-img" decoding="async" alt="" />
+      <img class="piece p-g logo-img" decoding="async" alt="" />
+      <img class="piece p-flame logo-img" decoding="async" alt="" />
+      <img class="piece p-toga logo-img" decoding="async" alt="" />
+      <img class="piece p-laurel-l logo-img" decoding="async" alt="" />
+      <img class="piece p-laurel-r logo-img" decoding="async" alt="" />
+      <img class="piece p-pen logo-img" decoding="async" alt="" />
+      <img class="piece p-compass logo-img" decoding="async" alt="" />
+      <img class="piece p-small-book logo-img" decoding="async" alt="" />
+      <img class="piece p-protractor logo-img" decoding="async" alt="" />
+      <img class="piece p-book-l logo-img" decoding="async" alt="" />
+      <img class="piece p-book-r logo-img" decoding="async" alt="" />
+      <img class="piece p-spine logo-img" decoding="async" alt="" />
+      <img class="piece p-bpm logo-img" decoding="async" alt="" />
+      <img class="piece p-buku logo-img" decoding="async" alt="" />
+      <img class="piece p-penghubung logo-img" decoding="async" alt="" />
+      <img class="piece p-murid logo-img" decoding="async" alt="" />
+      <img class="piece p-full logo-img" decoding="async" alt="Logo BPM 7G" />
+      <div id="sheen" class="sheen" aria-hidden="true"></div>
     </div>
-
   </div>
 
+  <div id="frame-wrapper" aria-hidden="true">
+    <iframe
+      id="app"
+      data-src="https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec"
+      title="BPM 7G - Buku Penghubung Murid"
+      referrerpolicy="no-referrer-when-downgrade"
+      allow="downloads; web-share"
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-modals"
+    ></iframe>
+  </div>
+
+  <div id="fallback" role="alert">
+    <div class="fallback-card">
+      <div class="fallback-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <path d="M9 15h6"/><path d="M9 11h6"/>
+        </svg>
+      </div>
+      <h2>BPM 7G</h2>
+      <p>Jika halaman belum termuat otomatis, silakan klik tombol di bawah untuk membuka Buku Penghubung Murid pada tab baru.</p>
+      <a id="fallback-link" href="https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Buka BPM 7G
+      </a>
+    </div>
+  </div>
 
   <script>
+    (function () {
+      const LOGO_URL = "./logo-bpm.png";
+      const imgs = document.querySelectorAll('.logo-img');
+      imgs.forEach(function (img) {
+        img.src = LOGO_URL;
+      });
+      if (imgs[0] && imgs[0].decode) {
+        imgs[0].decode().catch(function () {});
+      }
 
-    // =============================================
-    // URL GOOGLE APPS SCRIPT
-    // TIDAK DIUBAH
-    // =============================================
+      const sheenEl = document.getElementById('sheen');
+      if (sheenEl) {
+        sheenEl.addEventListener('animationend', function () {
+          sheenEl.remove();
+        }, { once: true });
+      }
+      const fxBurst = document.getElementById('fx-burst');
+      if (fxBurst) {
+        setTimeout(function () {
+          fxBurst.remove();
+        }, 7250);
+      }
 
-    var APP_URL = "https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec";
+      const GAS_URL = "https://script.google.com/macros/s/AKfycbxWH0w3GO2UTjryZ2JE18PR0xzIaVYD9Wt7ifLvHzJk7xqT-Nbp6GMryyl8NlpcmX979w/exec";
+      const loader = document.getElementById('loader');
+      const frameWrapper = document.getElementById('frame-wrapper');
+      const frame = document.getElementById('app');
+      const fallback = document.getElementById('fallback');
 
-    var appFrame = document.getElementById('appFrame');
+      const ANIM_DURATION = 8000;
+      const FADE_DURATION = 550;
+      const startPerf = performance.now();
+      let animationFinished = false;
+      let frameLoaded = false;
+      let fallbackTimer = null;
 
-    var loading = document.getElementById('loading');
+      frame.removeAttribute('src');
+      document.getElementById('fallback-link').setAttribute('href', GAS_URL);
 
+      frame.addEventListener('load', function () {
+        if (!animationFinished) return;
+        frameLoaded = true;
+        clearTimeout(fallbackTimer);
+      });
 
-    // =============================================
-    // HANDLER REQUEST DARI IFRAME
-    // TIDAK DIUBAH
-    // =============================================
+      frame.addEventListener('error', function () {
+        clearTimeout(fallbackTimer);
+        if (animationFinished && loader.style.display === 'none') {
+          fallback.style.display = 'flex';
+        }
+      });
 
-    window.addEventListener('message', function(event) {
-
-      try {
-
-        var data = event.data;
-
-        if (!data || typeof data !== 'object') return;
-
-
-        // 1. Buka tab kosong
-
-        if (data.action === 'openBlank') {
-
-          window.open('', '_blank');
-
+      function unlockPortal() {
+        const elapsed = performance.now() - startPerf;
+        if (elapsed < ANIM_DURATION - 20) {
+          setTimeout(unlockPortal, ANIM_DURATION - elapsed);
           return;
         }
 
+        animationFinished = true;
+        frameWrapper.classList.add('mounted');
+        frameWrapper.setAttribute('aria-hidden', 'false');
 
-        // 2. Buka URL langsung
-
-        if (data.action === 'openDownload' && data.url) {
-
-          window.open(data.url, '_blank');
-
-          return;
+        const targetSrc = frame.getAttribute('data-src');
+        if (targetSrc && !frame.getAttribute('src')) {
+          frame.setAttribute('src', targetSrc);
         }
 
+        requestAnimationFrame(function () {
+          frameWrapper.classList.add('ready');
+          loader.classList.add('hide');
+        });
 
-        // 3. Fullscreen
+        setTimeout(function () {
+          loader.style.display = 'none';
 
-        if (data.action === 'requestFullscreen') {
-
-          var el = document.documentElement;
-
-          var fn =
-            el.requestFullscreen ||
-            el.webkitRequestFullscreen ||
-            el.msRequestFullscreen;
-
-          if (fn) fn.call(el).catch(function(){});
-
-          return;
-        }
-
-      } catch(e) {
-
-        console.warn('PostMessage error:', e);
-
+          fallbackTimer = setTimeout(function () {
+            if (!frameLoaded) {
+              frameWrapper.classList.remove('ready');
+              fallback.style.display = 'flex';
+            }
+          }, 8000);
+        }, FADE_DURATION);
       }
 
-    });
-
-
-    // =============================================
-    // LOGIKA DELAY 6 DETIK
-    // TIDAK DIUBAH
-    // =============================================
-
-    var startTime = Date.now();
-
-    var MIN_LOAD_TIME = 6000;
-
-
-    function loadApp() {
-
-      var fullUrl = window.location.href;
-
-      var params =
-        new URLSearchParams(window.location.search);
-
-      var id = params.get('id');
-
-      var targetUrl = APP_URL;
-
-
-      if (id) {
-
-        if (targetUrl.indexOf('?') !== -1) {
-
-          targetUrl += "&id=" + id;
-
-        } else {
-
-          targetUrl += "?id=" + id;
-
-        }
-
-      }
-
-
-      appFrame.src = targetUrl;
-
-    }
-
-
-    function hideLoading() {
-
-      loading.classList.add('hidden');
-
-    }
-
-
-    appFrame.addEventListener('load', function() {
-
-      var elapsedTime =
-        Date.now() - startTime;
-
-      var remainingTime =
-        MIN_LOAD_TIME - elapsedTime;
-
-
-      if (remainingTime > 0) {
-
-        setTimeout(
-          hideLoading,
-          remainingTime
-        );
-
-      } else {
-
-        hideLoading();
-
-      }
-
-    });
-
-
-    window.addEventListener(
-      'DOMContentLoaded',
-      loadApp
-    );
-
+      setTimeout(unlockPortal, ANIM_DURATION);
+    })();
   </script>
-
 </body>
 </html>
